@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>ReadFlow - Script Library</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Header Section -->
+<header class="sticky top-0 z-10 border-b border-slate-200 dark:border-slate-800 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center p-4 justify-between max-w-2xl mx-auto w-full">
+<div class="flex size-10 items-center justify-center rounded-full hover:bg-slate-200/50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">menu</span>
+</div>
+<h1 class="text-xl font-bold leading-tight tracking-tight flex-1 text-center">ReadFlow</h1>
+<div class="flex size-10 items-center justify-end">
+<button class="flex items-center justify-center rounded-full size-10 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">search</span>
+</button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="max-w-2xl mx-auto w-full">
+<div class="flex px-4 gap-8">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-primary text-primary pb-3 pt-4" href="#">
+<p class="text-sm font-bold leading-normal">All Scripts</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-4 hover:text-slate-700 dark:hover:text-slate-200" href="#">
+<p class="text-sm font-bold leading-normal">Favorites</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-4 hover:text-slate-700 dark:hover:text-slate-200" href="#">
+<p class="text-sm font-bold leading-normal">Recent</p>
+</a>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-2xl mx-auto w-full px-4 py-6">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold tracking-tight">Your Library</h2>
+<button class="bg-primary text-white flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm hover:brightness-110 transition-all shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                    New Script
+                </button>
+</div>
+<!-- Script List -->
+<div class="space-y-3">
+<!-- Script Item 1 -->
+<div class="group flex items-start gap-4 p-4 bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-primary/50 dark:hover:border-primary/50 hover:shadow-sm cursor-pointer transition-all">
+<div class="flex items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0 size-12 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<div class="flex justify-between items-start mb-1">
+<p class="text-slate-900 dark:text-slate-100 text-base font-semibold truncate">Marketing Pitch v2</p>
+<p class="text-slate-400 dark:text-slate-500 text-xs whitespace-nowrap ml-2">Oct 24, 2023</p>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm line-clamp-2 leading-relaxed">Welcome to the future of presentation. Today I want to show you how our tool transforms mundane slides into cinematic experiences...</p>
+</div>
+<div class="shrink-0 self-center">
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-700 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Script Item 2 -->
+<div class="group flex items-start gap-4 p-4 bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-primary/50 dark:hover:border-primary/50 hover:shadow-sm cursor-pointer transition-all">
+<div class="flex items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0 size-12 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<div class="flex justify-between items-start mb-1">
+<p class="text-slate-900 dark:text-slate-100 text-base font-semibold truncate">AI Product Reveal</p>
+<p class="text-slate-400 dark:text-slate-500 text-xs whitespace-nowrap ml-2">Oct 22, 2023</p>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm line-clamp-2 leading-relaxed">Imagine a world where your teleprompter knows your pace. No more scrolling, no more manual adjustments. Just flow...</p>
+</div>
+<div class="shrink-0 self-center">
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-700 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Script Item 3 -->
+<div class="group flex items-start gap-4 p-4 bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-primary/50 dark:hover:border-primary/50 hover:shadow-sm cursor-pointer transition-all">
+<div class="flex items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0 size-12 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<div class="flex justify-between items-start mb-1">
+<p class="text-slate-900 dark:text-slate-100 text-base font-semibold truncate">Q4 Earnings Script</p>
+<p class="text-slate-400 dark:text-slate-500 text-xs whitespace-nowrap ml-2">Oct 15, 2023</p>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm line-clamp-2 leading-relaxed">Good morning everyone. We are pleased to report that the company has achieved record growth in the fourth quarter of this fiscal year...</p>
+</div>
+<div class="shrink-0 self-center">
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-700 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Script Item 4 -->
+<div class="group flex items-start gap-4 p-4 bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-primary/50 dark:hover:border-primary/50 hover:shadow-sm cursor-pointer transition-all">
+<div class="flex items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0 size-12 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<div class="flex justify-between items-start mb-1">
+<p class="text-slate-900 dark:text-slate-100 text-base font-semibold truncate">Onboarding Video v1</p>
+<p class="text-slate-400 dark:text-slate-500 text-xs whitespace-nowrap ml-2">Oct 10, 2023</p>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm line-clamp-2 leading-relaxed">Hey there! Welcome to the team. This short video will guide you through your first 48 hours and help you set up your workstation...</p>
+</div>
+<div class="shrink-0 self-center">
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-700 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="sticky bottom-0 z-10 bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 pb-safe">
+<div class="flex gap-2 max-w-2xl mx-auto px-4 pb-3 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-primary" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined fill-1">folder</span>
+</div>
+<p class="text-xs font-bold leading-normal tracking-wide">Library</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">video_camera_front</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-wide">Prompter</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-wide">Settings</p>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

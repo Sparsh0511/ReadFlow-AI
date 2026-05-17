@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Teleprompter Pro - Immersive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'tele-dark': '#000000',
+                        'tele-gray': '#1c1c1e',
+                        'tele-accent': '#0A84FF',
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply transition-colors duration-300;
+            }
+        }
+        #scrolling-text-container {
+            transition: transform 0.1s linear;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        input[type='range'] {
+            -webkit-appearance: none;
+            @apply bg-gray-400/30 dark:bg-white/20 h-1.5 rounded-full;
+        }
+        input[type='range']::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            @apply h-5 w-5 rounded-full bg-white shadow-lg border border-gray-200 dark:border-none;
+        }
+        .ghost-blur {
+            @apply backdrop-blur-xl bg-white/60 dark:bg-black/40 border-t border-white/20 dark:border-white/10;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="dark bg-tele-dark text-white font-sans antialiased h-screen overflow-hidden flex flex-col transition-colors duration-500" id="body-root">
+<header class="fixed top-0 left-0 w-full p-6 flex justify-between items-center z-50 pointer-events-none">
+<div class="flex items-center space-x-2 pointer-events-auto bg-black/20 dark:bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/10">
+<div class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+<h1 class="text-[10px] font-bold tracking-[0.2em] uppercase text-white/80">Live</h1>
+</div>
+<div class="flex gap-2 pointer-events-auto">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-black/20 dark:bg-black/40 backdrop-blur-sm border border-white/10 text-white" onclick="document.body.classList.toggle('dark')">
+<span class="material-symbols-outlined text-[20px]">contrast</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-black/20 dark:bg-black/40 backdrop-blur-sm border border-white/10 text-white">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</header>
+<main class="fixed inset-0 z-0 flex flex-col items-center px-8 md:px-20 overflow-hidden" data-purpose="scroll-view-container">
+<div class="absolute top-1/2 left-0 w-full h-px bg-tele-accent/40 pointer-events-none z-10 flex items-center">
+<div class="ml-4 px-2 py-0.5 bg-tele-accent text-[8px] font-black uppercase tracking-widest text-white rounded">Focus</div>
+</div>
+<div class="w-full h-full overflow-hidden flex flex-col justify-start pt-[50vh]" id="prompter-viewport">
+<div class="space-y-12 pb-[120vh]" id="scrolling-text-container">
+<p class="text-4xl md:text-7xl font-bold leading-tight text-black dark:text-white transition-opacity duration-300">
+                Welcome to your professional teleprompter experience. 
+            </p>
+<p class="text-4xl md:text-7xl font-bold leading-tight text-gray-700 dark:text-white/90">
+                This immersive full-screen interface is designed for maximum focus.
+            </p>
+<p class="text-4xl md:text-7xl font-bold leading-tight text-gray-700 dark:text-white/90">
+                Notice how the text moves seamlessly from the bottom to the top of your device.
+            </p>
+<p class="text-4xl md:text-7xl font-bold leading-tight text-gray-700 dark:text-white/90">
+                The controls below are semi-transparent, allowing you to read every single word without interruption.
+            </p>
+<p class="text-4xl md:text-7xl font-bold leading-tight text-gray-700 dark:text-white/90">
+                Switch between Light and Dark themes using the toggle in the top right corner.
+            </p>
+<p class="text-4xl md:text-7xl font-bold leading-tight text-gray-700 dark:text-white/90">
+                Adjust the speed using the persistent ghost bar at the bottom for the perfect pace.
+            </p>
+<p class="text-4xl md:text-7xl font-bold leading-tight text-gray-700 dark:text-white/90">
+                Keep your gaze level with the blue indicator to maintain eye contact with your audience.
+            </p>
+<p class="text-4xl md:text-7xl font-bold leading-tight text-gray-700 dark:text-white/90">
+                Ready to deliver a great performance? Press play and let's go.
+            </p>
+</div>
+</div>
+</main>
+<footer class="fixed bottom-0 left-0 w-full ghost-blur z-50 px-6 pt-4 pb-8 flex flex-col gap-6" data-purpose="teleprompter-controls">
+<div class="flex items-center justify-between gap-6 max-w-2xl mx-auto w-full">
+<div class="flex items-center flex-grow gap-4">
+<span class="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">Speed</span>
+<button class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center active:scale-90 transition-transform" id="speed-down">
+<span class="material-symbols-outlined text-[18px] text-black dark:text-white">remove</span>
+</button>
+<input class="flex-grow accent-tele-accent" id="speed-slider" max="20" min="1" type="range" value="5"/>
+<button class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center active:scale-90 transition-transform" id="speed-up">
+<span class="material-symbols-outlined text-[18px] text-black dark:text-white">add</span>
+</button>
+</div>
+<button class="flex items-center justify-center w-10 h-10 text-gray-500 dark:text-gray-300 active:rotate-180 transition-transform duration-500" id="reset-btn">
+<span class="material-symbols-outlined text-[24px]">replay</span>
+</button>
+</div>
+<div class="flex justify-center">
+<button class="w-16 h-16 bg-tele-accent rounded-full flex items-center justify-center shadow-xl active:scale-90 transition-all duration-200" id="play-pause-btn">
+<span class="material-symbols-outlined text-white text-[32px] ml-1" id="play-icon">play_arrow</span>
+<span class="material-symbols-outlined text-white text-[32px] hidden" id="pause-icon">pause</span>
+</button>
+</div>
+</footer>
+<script>
+    const container = document.getElementById('scrolling-text-container');
+    const playBtn = document.getElementById('play-pause-btn');
+    const playIcon = document.getElementById('play-icon');
+    const pauseIcon = document.getElementById('pause-icon');
+    const speedSlider = document.getElementById('speed-slider');
+    const resetBtn = document.getElementById('reset-btn');
+    const speedUp = document.getElementById('speed-up');
+    const speedDown = document.getElementById('speed-down');
+    let isPlaying = false;
+    let scrollPosition = 0;
+    let animationFrameId = null;
+    function scroll() {
+        if (!isPlaying) return;
+        const speed = parseFloat(speedSlider.value) * 0.4;
+        scrollPosition += speed;
+        container.style.transform = `translateY(-${scrollPosition}px)`;
+        if (scrollPosition > container.scrollHeight) {
+            scrollPosition = 0;
+        }
+        animationFrameId = requestAnimationFrame(scroll);
+    }
+    function togglePlay() {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+            playIcon.classList.add('hidden');
+            pauseIcon.classList.remove('hidden');
+            scroll();
+        } else {
+            playIcon.classList.remove('hidden');
+            pauseIcon.classList.add('hidden');
+            cancelAnimationFrame(animationFrameId);
+        }
+    }
+    function resetScroll() {
+        scrollPosition = 0;
+        container.style.transform = `translateY(0px)`;
+        if (isPlaying) togglePlay();
+    }
+    playBtn.addEventListener('click', togglePlay);
+    resetBtn.addEventListener('click', resetScroll);
+    speedUp.addEventListener('click', () => {
+        speedSlider.value = parseInt(speedSlider.value) + 1;
+    });
+    speedDown.addEventListener('click', () => {
+        speedSlider.value = parseInt(speedSlider.value) - 1;
+    });
+    playBtn.addEventListener('touchstart', () => playBtn.classList.add('brightness-110'));
+    playBtn.addEventListener('touchend', () => playBtn.classList.remove('brightness-110'));
+</script>
+
+</body></html>

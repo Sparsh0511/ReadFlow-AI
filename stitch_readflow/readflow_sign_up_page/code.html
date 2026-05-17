@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ReadFlow - Sign Up</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden">
+<!-- Top App Bar / Navigation -->
+<div class="flex items-center p-4 pb-2 justify-between">
+<button class="text-slate-900 dark:text-slate-100 flex size-12 shrink-0 items-center justify-center hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+</div>
+<!-- Visual Header Section -->
+<div class="@container">
+<div class="@[480px]:px-4 @[480px]:py-3">
+<div class="w-full bg-center bg-no-repeat bg-cover flex flex-col justify-center items-center overflow-hidden bg-primary/20 dark:bg-primary/10 @[480px]:rounded-xl min-h-[240px] relative" data-alt="Modern professional teleprompter setup in studio" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuATMfvb6jYPaZIE9rjCC0fz1FBOQjJ4bpB-H_1qMai4gSC8F9ikL6XirPG7QSLR0LVTCPGFofgCe_MAwLmNHJ9fSK3Cx6OfGqimYbJWZ9Obu9A-MD-4S0KmxGks7zUdfWcMPxx3iFPWszIFG9-f1TQe9Hw5JcbAUV8mHo-vmED7RqWiy1MwyT9B6S4ru54ymlOhLhsuWL3FcU6CfsXvFiO4eWte7uqNlyhmygCdCiiLA-elgRTzoH0mk8hyTanwVSZWFKQJX2TMecg");'>
+<div class="absolute inset-0 bg-background-dark/40 backdrop-blur-[2px]"></div>
+<!-- Brand Icon -->
+<div class="relative z-10 bg-primary p-4 rounded-2xl shadow-xl shadow-primary/20 mb-4">
+<span class="material-symbols-outlined text-white text-5xl">auto_stories</span>
+</div>
+<div class="relative z-10 text-white font-bold text-2xl tracking-tight">ReadFlow</div>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="flex flex-col px-6 pt-8 pb-12 w-full max-w-md mx-auto">
+<h1 class="text-slate-900 dark:text-slate-100 tracking-tight text-[32px] font-extrabold leading-tight text-center">Create your account</h1>
+<p class="text-slate-600 dark:text-slate-400 text-base font-normal leading-normal pb-8 pt-2 text-center">Master your delivery with confidence.</p>
+<!-- Social Sign Up -->
+<div class="flex flex-col gap-3">
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-slate-900 dark:bg-slate-100 text-slate-100 dark:text-slate-900 gap-3 text-base font-bold transition-transform active:scale-95">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="currentColor"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="currentColor"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="currentColor"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 12-4.53z" fill="currentColor"></path>
+</svg>
+<span class="truncate">Continue with Google</span>
+</button>
+</div>
+<!-- Divider -->
+<div class="flex items-center my-8">
+<div class="flex-1 border-t border-slate-200 dark:border-slate-800"></div>
+<span class="px-4 text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-600">or</span>
+<div class="flex-1 border-t border-slate-200 dark:border-slate-800"></div>
+</div>
+<!-- Email Form -->
+<div class="flex flex-col gap-4">
+<div class="group relative">
+<input class="w-full h-14 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 border-none focus:ring-2 focus:ring-primary text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 transition-all" placeholder="Email address" type="email"/>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-primary text-white text-base font-bold shadow-lg shadow-primary/20 hover:brightness-110 active:scale-95 transition-all">
+                    Sign up with email
+                </button>
+</div>
+<!-- Already have account -->
+<div class="mt-8 text-center">
+<p class="text-slate-600 dark:text-slate-400 text-sm">
+                    Already have an account? 
+                    <a class="text-primary font-bold hover:underline" href="#">Sign In</a>
+</p>
+</div>
+<!-- Terms and Privacy -->
+<div class="mt-auto pt-10 text-center">
+<p class="text-xs text-slate-500 dark:text-slate-600 leading-relaxed px-4">
+                    By joining ReadFlow, you agree to our <br/>
+<a class="underline hover:text-primary transition-colors" href="#">Terms of Service</a> and 
+                    <a class="underline hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</p>
+</div>
+</div>
+<div class="h-8"></div>
+</div>
+</body></html>

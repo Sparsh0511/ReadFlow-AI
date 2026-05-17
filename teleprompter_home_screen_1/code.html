@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Teleprompter Pro - Professional Edition</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'ios-light-bg': '#F2F2F7',
+                        'ios-dark-bg': '#000000',
+                        'ios-blue': '#007AFF',
+                        'ios-gray': '#8E8E93',
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        #scrolling-text-container {
+            transition: transform 0.1s linear;
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }input[type='range'] {
+            -webkit-appearance: none;
+            @apply bg-gray-300 dark:bg-gray-700 h-1.5 rounded-full;
+        }
+        input[type='range']::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            @apply h-7 w-7 rounded-full bg-white shadow-lg border border-gray-200;
+        }#controls-panel {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+        }
+        #controls-panel.hidden-ui {
+            transform: translateY(110%);
+            opacity: 0;
+        }
+        #top-bar {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        #top-bar.hidden-ui {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-white dark:bg-ios-dark-bg text-black dark:text-white font-sans antialiased h-screen overflow-hidden flex flex-col transition-colors duration-500">
+<header class="fixed top-0 left-0 right-0 p-4 flex justify-between items-center bg-white/80 dark:bg-black/80 backdrop-blur-xl z-50 border-b border-gray-200 dark:border-gray-800" id="top-bar">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></div>
+<h1 class="text-xs font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-gray-400">Prompter Live</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" id="theme-toggle">
+<span class="material-symbols-outlined dark:hidden">dark_mode</span>
+<span class="material-symbols-outlined hidden dark:block">light_mode</span>
+</button>
+<button class="text-ios-blue text-sm font-semibold">Settings</button>
+</div>
+</header>
+<main class="fixed inset-0 z-0 cursor-pointer" id="app-canvas">
+<div class="absolute top-1/2 left-0 w-full h-px bg-ios-blue/40 pointer-events-none z-10"></div>
+<div class="absolute top-1/2 left-4 -translate-y-full mb-1 text-[10px] text-ios-blue font-black uppercase tracking-[0.2em] opacity-80 z-10">Reading Line</div>
+<div class="w-full h-full overflow-hidden flex flex-col justify-start pt-[50vh]" id="prompter-viewport">
+<div class="px-8 space-y-12 pb-[100vh] text-center" id="scrolling-text-container">
+<p class="text-4xl md:text-6xl font-black leading-tight tracking-tight">
+                This is your professional teleprompter, redesigned for clarity and focus.
+            </p>
+<p class="text-4xl md:text-6xl font-black leading-tight tracking-tight text-black/90 dark:text-white/90">
+                The high-contrast typography ensures every word is unmistakable under bright studio lights.
+            </p>
+<p class="text-4xl md:text-6xl font-black leading-tight tracking-tight text-black/80 dark:text-white/80">
+                Tap anywhere to hide the interface and focus entirely on your performance.
+            </p>
+<p class="text-4xl md:text-6xl font-black leading-tight tracking-tight text-black/70 dark:text-white/70">
+                You can adjust the speed in real-time or switch to dark mode for late-night recording sessions.
+            </p>
+<p class="text-4xl md:text-6xl font-black leading-tight tracking-tight text-black/60 dark:text-white/60">
+                Maintain eye contact with your lens by keeping your gaze on the blue reading line.
+            </p>
+<p class="text-4xl md:text-6xl font-black leading-tight tracking-tight text-black/50 dark:text-white/50">
+                Your script will scroll seamlessly from the bottom to the top. Ready when you are.
+            </p>
+</div>
+</div>
+</main>
+<footer class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-zinc-900/95 backdrop-blur-2xl px-6 pt-6 pb-12 rounded-t-[3rem] shadow-[0_-10px_40px_rgba(0,0,0,0.1)] dark:shadow-none border-t border-gray-100 dark:border-zinc-800 z-50" id="controls-panel">
+<div class="w-12 h-1.5 bg-gray-300 dark:bg-zinc-700 rounded-full mx-auto mb-6"></div>
+<div class="flex items-center space-x-4 mb-8">
+<span class="text-[10px] font-black uppercase tracking-widest text-ios-gray">Speed</span>
+<button class="w-10 h-10 rounded-full bg-gray-100 dark:bg-zinc-800 flex items-center justify-center active:scale-90 transition-all" id="speed-down">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300">remove</span>
+</button>
+<input class="flex-grow accent-ios-blue" id="speed-slider" max="20" min="1" type="range" value="5"/>
+<button class="w-10 h-10 rounded-full bg-gray-100 dark:bg-zinc-800 flex items-center justify-center active:scale-90 transition-all" id="speed-up">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300">add</span>
+</button>
+</div>
+<div class="flex justify-between items-center px-4">
+<button class="w-12 h-12 text-ios-gray flex items-center justify-center active:scale-90 transition-transform" id="reset-btn">
+<span class="material-symbols-outlined text-2xl">restart_alt</span>
+</button>
+<button class="w-20 h-20 bg-black dark:bg-white rounded-full flex items-center justify-center shadow-2xl active:scale-95 transition-all duration-200 group" id="play-pause-btn">
+<span class="material-symbols-outlined text-4xl text-white dark:text-black ml-1" id="play-icon">play_arrow</span>
+<span class="hidden material-symbols-outlined text-4xl text-white dark:text-black" id="pause-icon">pause</span>
+</button>
+<button class="w-12 h-12 text-ios-gray flex items-center justify-center active:scale-90 transition-transform" id="dismiss-controls">
+<span class="material-symbols-outlined text-2xl">keyboard_arrow_down</span>
+</button>
+</div>
+</footer>
+<script>
+    const htmlElement = document.documentElement;
+    const body = document.body;
+    const container = document.getElementById('scrolling-text-container');
+    const playBtn = document.getElementById('play-pause-btn');
+    const playIcon = document.getElementById('play-icon');
+    const pauseIcon = document.getElementById('pause-icon');
+    const speedSlider = document.getElementById('speed-slider');
+    const resetBtn = document.getElementById('reset-btn');
+    const speedUp = document.getElementById('speed-up');
+    const speedDown = document.getElementById('speed-down');
+    const themeToggle = document.getElementById('theme-toggle');
+    const controlsPanel = document.getElementById('controls-panel');
+    const topBar = document.getElementById('top-bar');
+    const dismissBtn = document.getElementById('dismiss-controls');
+    const appCanvas = document.getElementById('app-canvas');
+    let isPlaying = false;
+    let scrollPosition = 0;
+    let animationFrameId = null;
+    // Toggle UI Visibility
+    function toggleUI() {
+        controlsPanel.classList.toggle('hidden-ui');
+        topBar.classList.toggle('hidden-ui');
+    }
+    dismissBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleUI();
+    });
+    appCanvas.addEventListener('click', () => {
+        if (controlsPanel.classList.contains('hidden-ui')) {
+            toggleUI();
+        }
+    });
+    // Theme Logic
+    themeToggle.addEventListener('click', () => {
+        htmlElement.classList.toggle('dark');
+    });
+    // Scrolling Logic
+    function scroll() {
+        if (!isPlaying) return;
+        const speed = parseFloat(speedSlider.value) * 0.4;
+        scrollPosition += speed;
+        container.style.transform = `translateY(-${scrollPosition}px)`;
+        if (scrollPosition > container.scrollHeight) {
+            scrollPosition = 0;
+        }
+        animationFrameId = requestAnimationFrame(scroll);
+    }
+    function togglePlay() {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+            playIcon.classList.add('hidden');
+            pauseIcon.classList.remove('hidden');
+            scroll();
+        } else {
+            playIcon.classList.remove('hidden');
+            pauseIcon.classList.add('hidden');
+            cancelAnimationFrame(animationFrameId);
+        }
+    }
+    function resetScroll() {
+        scrollPosition = 0;
+        container.style.transform = `translateY(0px)`;
+        if (isPlaying) togglePlay();
+    }
+    playBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        togglePlay();
+    });
+    resetBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        resetScroll();
+    });
+    speedUp.addEventListener('click', (e) => {
+        e.stopPropagation();
+        speedSlider.value = Math.min(20, parseInt(speedSlider.value) + 1);
+    });
+    speedDown.addEventListener('click', (e) => {
+        e.stopPropagation();
+        speedSlider.value = Math.max(1, parseInt(speedSlider.value) - 1);
+    });
+</script>
+
+</body></html>

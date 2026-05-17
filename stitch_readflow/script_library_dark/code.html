@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ReadFlow - Script Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="flex h-screen flex-col overflow-hidden">
+<!-- Header -->
+<header class="flex items-center justify-between px-4 py-4 border-b border-primary/10 bg-background-light dark:bg-background-dark">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 uppercase">ReadFlow</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-primary/10 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-full bg-primary text-white">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</header>
+<!-- Tabs Navigation -->
+<nav class="flex border-b border-primary/10 bg-background-light dark:bg-background-dark px-4">
+<a class="flex-1 py-4 text-center border-b-2 border-primary text-primary font-bold text-sm tracking-wide" href="#">
+                ALL SCRIPTS
+            </a>
+<a class="flex-1 py-4 text-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 font-bold text-sm tracking-wide" href="#">
+                RECENT
+            </a>
+<a class="flex-1 py-4 text-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 font-bold text-sm tracking-wide" href="#">
+                FAVORITES
+            </a>
+</nav>
+<!-- Script List Content -->
+<main class="flex-1 overflow-y-auto p-4 space-y-4">
+<h2 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">Your Library</h2>
+<!-- List Items -->
+<div class="flex flex-col gap-3">
+<!-- Script Item 1 -->
+<button class="flex items-start gap-4 p-4 rounded-xl bg-slate-100 dark:bg-primary/5 border border-slate-200 dark:border-primary/10 text-left w-full transition-colors active:bg-primary/20">
+<div class="flex items-center justify-center size-12 rounded-lg bg-primary/20 text-primary shrink-0">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 truncate">Marketing Keynote 2024</h3>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 uppercase tracking-tighter shrink-0 ml-2">Oct 24</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                            Welcome everyone to our annual marketing summit. Today we're exploring the future of generative AI...
+                        </p>
+</div>
+<div class="text-slate-400 dark:text-slate-600 self-center">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+<!-- Script Item 2 -->
+<button class="flex items-start gap-4 p-4 rounded-xl bg-slate-100 dark:bg-primary/5 border border-slate-200 dark:border-primary/10 text-left w-full transition-colors active:bg-primary/20">
+<div class="flex items-center justify-center size-12 rounded-lg bg-primary/20 text-primary shrink-0">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 truncate">Product Launch Pitch</h3>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 uppercase tracking-tighter shrink-0 ml-2">Oct 22</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                            Imagine a world where your scripts write themselves. Introducing the new ReadFlow AI assistant...
+                        </p>
+</div>
+<div class="text-slate-400 dark:text-slate-600 self-center">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+<!-- Script Item 3 -->
+<button class="flex items-start gap-4 p-4 rounded-xl bg-slate-100 dark:bg-primary/5 border border-slate-200 dark:border-primary/10 text-left w-full transition-colors active:bg-primary/20">
+<div class="flex items-center justify-center size-12 rounded-lg bg-primary/20 text-primary shrink-0">
+<span class="material-symbols-outlined">videocam</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 truncate">Weekly Vlog Intro</h3>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 uppercase tracking-tighter shrink-0 ml-2">Oct 20</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                            Hey guys! Welcome back to the channel. Today we're doing something a bit different and going behind the scenes...
+                        </p>
+</div>
+<div class="text-slate-400 dark:text-slate-600 self-center">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+<!-- Script Item 4 -->
+<button class="flex items-start gap-4 p-4 rounded-xl bg-slate-100 dark:bg-primary/5 border border-slate-200 dark:border-primary/10 text-left w-full transition-colors active:bg-primary/20">
+<div class="flex items-center justify-center size-12 rounded-lg bg-primary/20 text-primary shrink-0">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 truncate">Educational Series: Ep 04</h3>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 uppercase tracking-tighter shrink-0 ml-2">Oct 15</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                            In this lesson, we cover the fundamentals of light and shadows. Understanding how to control light...
+                        </p>
+</div>
+<div class="text-slate-400 dark:text-slate-600 self-center">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="flex border-t border-primary/10 bg-slate-100 dark:bg-background-dark/80 backdrop-blur-md px-4 pb-6 pt-3">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined text-2xl">folder</span>
+<p class="text-[10px] font-bold uppercase tracking-wider">Library</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined text-2xl">video_camera_front</span>
+<p class="text-[10px] font-bold uppercase tracking-wider">Camera</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined text-2xl">auto_fix</span>
+<p class="text-[10px] font-bold uppercase tracking-wider">AI Writer</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined text-2xl">settings</span>
+<p class="text-[10px] font-bold uppercase tracking-wider">Settings</p>
+</a>
+</nav>
+</div>
+</body></html>
